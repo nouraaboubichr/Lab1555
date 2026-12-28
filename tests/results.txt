@@ -1,0 +1,48 @@
+Vérification statique YAML : services, réseau, healthcheck, ports et volume OK. Docker non installé.
+$ curl http://127.0.0.1:8080/actuator/health
+{"status":"UP"}
+HTTP 200
+
+$ curl -X POST -H Content-Type: application/json -d {"name": "Clavier USB", "price": 120} http://127.0.0.1:8080/api/products
+{"id":1,"name":"Clavier USB","price":120}
+HTTP 201
+
+$ curl -X POST -H Content-Type: application/json -d {"name": "Souris sans fil", "price": 85} http://127.0.0.1:8080/api/products
+{"id":2,"name":"Souris sans fil","price":85}
+HTTP 201
+
+$ curl -X POST -H Content-Type: application/json -d {"name": "Écran 24 pouces", "price": 1490} http://127.0.0.1:8080/api/products
+{"id":3,"name":"Écran 24 pouces","price":1490}
+HTTP 201
+
+$ curl http://127.0.0.1:8080/api/products
+[{"id":1,"name":"Clavier USB","price":120.00},{"id":2,"name":"Souris sans fil","price":85.00},{"id":3,"name":"Écran 24 pouces","price":1490.00}]
+HTTP 200
+
+$ curl -X PUT -H Content-Type: application/json -d {"name":"Clavier USB","price":135} http://127.0.0.1:8080/api/products/1
+{"id":1,"name":"Clavier USB","price":135}
+HTTP 200
+
+$ curl -X POST -H Content-Type: application/json -d {"name":"","price":-10} http://127.0.0.1:8080/api/products
+{"timestamp":"2026-12-28T13:48:14.373+00:00","status":400,"error":"Bad Request","path":"/api/products"}
+HTTP 400
+
+$ curl -X DELETE http://127.0.0.1:8080/api/products/2
+
+HTTP 204
+
+$ curl http://127.0.0.1:8080/api/products
+[{"id":1,"name":"Clavier USB","price":135.00},{"id":3,"name":"Écran 24 pouces","price":1490.00}]
+HTTP 200
+
+Processus arrêté : PID 8
+Processus redémarré : PID 154
+$ curl http://127.0.0.1:8080/api/products
+[{"id":1,"name":"Clavier USB","price":135.00},{"id":3,"name":"Écran 24 pouces","price":1490.00}]
+HTTP 200
+
+$ curl http://127.0.0.1:8080/api/status
+{"products":2,"status":"UP","database":"H2"}
+HTTP 200
+
+Validation locale réussie : santé, CRUD, validation, persistance après redémarrage.
