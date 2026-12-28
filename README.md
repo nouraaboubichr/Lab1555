@@ -58,3 +58,5 @@ H2 persiste dans ./data/demo_db.mv.db. Le profil par défaut utilise MySQL, comm
 
 ## Validation dans l'environnement de préparation
 Docker et un serveur MySQL ne sont pas installés : le déploiement Docker/MySQL n'a pas été exécuté. La configuration Compose a été analysée comme YAML et les éléments clés ont été vérifiés statiquement. Le JAR Spring Boot fourni a été compilé hors Maven (ECJ) et exécuté avec H2 : démarrage, API, validation des entrées et persistance après redémarrage ont été testés. Voir tests/results.txt. Les captures séparées illustrent les tests réels en profil H2, pas Docker. Le test Compose est fourni pour exécution sur une machine équipée de Docker.
+<img width="687" height="429" alt="image" src="https://github.com/user-attachments/assets/6398fdf5-4dac-4b19-905a-2f0427484e3e" />
+<img width="669" height="204" alt="image" src="https://github.com/user-attachments/assets/50dadc26-36d7-4e6e-bbde-a137375979fb" />
